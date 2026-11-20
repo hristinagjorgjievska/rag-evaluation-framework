@@ -1,7 +1,7 @@
-source_type,пред чистење,по чистење,избришани %
+source_type,before cleaning,after cleaning,removed %
 book_chapter,17182,16844,2.0
 documentation,68471,68421,0.1
-lecture_notes,31582,30695,2.8
+lecture_notes,31582,28446,9.9
 paper,35226,34684,1.5
-slides,60047,54298,9.6
-ВКУПНО,212508,204942,3.6
+slides,60047,54200,9.7
+total,212508,202595,4.7

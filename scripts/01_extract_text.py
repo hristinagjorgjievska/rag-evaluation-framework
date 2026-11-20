@@ -11,12 +11,12 @@ RAW_FOLDER = DATA_FOLDER / "raw"
 EXTRACTED_FOLDER = DATA_FOLDER / "extracted"
 
 
-def extract_pdf_document(filename):
+def extract_pdf_document(filename, sort_by_position):
     pdf = pymupdf.open(filename)
     pages = []
 
     for page in pdf:
-        blocks = page.get_text("blocks")
+        blocks = page.get_text("blocks", sort=sort_by_position)
         paragraphs = [block[4].strip() for block in blocks if block[6] == 0 and block[4].strip()]
         pages.append("\n\n".join(paragraphs))
 
@@ -45,7 +45,7 @@ for doc in manifest.itertuples():
     file = RAW_FOLDER / doc.filename
 
     if doc.format == "pdf":
-        pages = extract_pdf_document(file)
+        pages = extract_pdf_document(file, doc.source_type == "slides")
     else:
         pages = extract_html_document(file)
 

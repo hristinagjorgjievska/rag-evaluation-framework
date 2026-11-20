@@ -25,13 +25,13 @@ for doc_id in manifest["doc_id"]:
     words_before.append(count_words("extracted", doc_id))
     words_after.append(count_words("cleaned", doc_id))
 
-manifest["пред чистење"] = words_before
-manifest["по чистење"] = words_after
+manifest["before cleaning"] = words_before
+manifest["after cleaning"] = words_after
 
-table = manifest.groupby("source_type")[["пред чистење", "по чистење"]].sum()
-table.loc["ВКУПНО"] = table.sum()
+table = manifest.groupby("source_type")[["before cleaning", "after cleaning"]].sum()
+table.loc["total"] = table.sum()
 
-removed = table["пред чистење"] - table["по чистење"]
-table["избришани %"] = (100 * removed / table["пред чистење"]).round(1)
+removed = table["before cleaning"] - table["after cleaning"]
+table["removed %"] = (100 * removed / table["before cleaning"]).round(1)
 
 table.to_csv(RESULTS_FOLDER / "cleaning_statistics.csv")

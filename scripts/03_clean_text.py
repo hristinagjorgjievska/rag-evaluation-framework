@@ -80,6 +80,8 @@ def remove_noise(page):
 
     kept_lines = []
     for line in page.splitlines():
+        if re.search(r"(\. ){5,}", line):
+            continue
         if line.strip() == "":
             kept_lines.append(line)
         elif re.search(r"\w", line):

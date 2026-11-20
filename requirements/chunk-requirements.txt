@@ -1,0 +1,3 @@
+sentence-transformers
+langchain-text-splitters
+transformers==5.23.0
