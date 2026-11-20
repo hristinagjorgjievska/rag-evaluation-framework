@@ -16,8 +16,9 @@ def extract_pdf_document(filename):
     pages = []
 
     for page in pdf:
-        text = page.get_text()
-        pages.append(text)
+        blocks = page.get_text("blocks")
+        paragraphs = [block[4].strip() for block in blocks if block[6] == 0 and block[4].strip()]
+        pages.append("\n\n".join(paragraphs))
 
     pdf.close()
     return pages

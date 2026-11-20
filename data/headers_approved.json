@@ -17,7 +17,7 @@
   "D16": ["NUMBER"],
   "D17": ["NUMBER"],
   "D18": ["NUMBER"],
-  "D28": ["NUMBER", "NUMBER.NUMBER", "•", "CHAPTER NUMBER", "LOGISTIC REGRESSION"],
+  "D28": ["NUMBER", "CHAPTER NUMBER", "LOGISTIC REGRESSION"],
   "D30": ["NUMBER", "Chawla, Bowyer, Hall & Kegelmeyer", "SMOTE"],
   "D31": ["NUMBER"]
 }

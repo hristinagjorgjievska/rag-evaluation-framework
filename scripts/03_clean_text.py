@@ -35,23 +35,31 @@ def remove_headers(page, header_keys):
     if len(header_keys) == 0:
         return page
 
-    lines = []
-    for line in page.splitlines():
+    lines = page.splitlines()
+
+    total = 0
+    for line in lines:
         if line.strip() != "":
-            lines.append(line)
+            total += 1
 
     kept_lines = []
-    for i in range(len(lines)):
-        line = lines[i]
-        is_top = i < LINES_TO_CHECK
-        is_bottom = i >= len(lines) - LINES_TO_CHECK
+    position = 0
+    for line in lines:
+        if line.strip() == "":
+            kept_lines.append(line)
+
+            continue
+
+        is_top = position < LINES_TO_CHECK
+        is_bottom = position >= total - LINES_TO_CHECK
+        position += 1
+
 
         if (is_top or is_bottom) and replace_numbers(line) in header_keys:
             continue
-
         kept_lines.append(line)
 
-    return "\n".join(kept_lines)
+    return  "\n".join(kept_lines)
 
 
 def join_word(match):
@@ -72,10 +80,14 @@ def remove_noise(page):
 
     kept_lines = []
     for line in page.splitlines():
-        if re.search(r"[A-Za-z]", line):
+        if line.strip() == "":
+            kept_lines.append(line)
+        elif re.search(r"\w", line):
             kept_lines.append(line)
 
-    return "\n".join(kept_lines)
+    page = "\n".join(kept_lines)
+    page = re.sub(r"\n\s*\n", "\n\n", page)
+    return page
 
 with open(HEADERS_FILE, encoding="utf-8") as f:
     approved_headers = json.load(f)
@@ -107,7 +119,7 @@ for file in sorted(EXTRACTED_FOLDER.glob("*.json")):
     text = ""
     page_number = 1
     for page in cleaned_pages:
-        text += f"---------- страница {page_number} ----------\n{page}\n\n"
+        text += f"---------- page {page_number} ----------\n{page}\n\n"
         page_number += 1
 
     with open(CLEANED_FOLDER / f"{doc_id}.txt", "w", encoding="utf-8") as f:
