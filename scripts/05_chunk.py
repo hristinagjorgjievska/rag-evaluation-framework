@@ -5,8 +5,12 @@ import pandas as pd
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 from transformers import AutoTokenizer
 
+import re
+from bisect import bisect_right
+
 DATA_FOLDER = Path(__file__).resolve().parent.parent / "data"
 CHUNKS_FOLDER = DATA_FOLDER / "chunks"
+HEADING = re.compile(r"(?m)^(\d+(?:\.\d+)*\.?[\n]+(A-Z)[^\n]{2,80}$)")
 
 tokenizer = AutoTokenizer.from_pretrained("BAAI/bge-m3")
 manifest = pd.read_csv(DATA_FOLDER / "corpus_manifest.csv", dtype=str)
@@ -18,13 +22,36 @@ for size in [300, 600]:
     with open(CHUNKS_FOLDER / f"chunks_{size}.jsonl", "w", encoding="UTF-8") as output:
         for document in manifest.itertuples():
             with open(DATA_FOLDER / "cleaned" / f"{document.doc_id}.json", encoding="UTF-8") as f:
-                text = "\n\n".join(json.load(f)["pages"])
+                pages = json.load(f)["pages"]
+                text = "\n\n".join(pages)
 
-            for i, chunk in enumerate(splitter.split_text(text), start=1):
-                record = {"chunk_id": f"{document.doc_id}-chunk{i:03d}", "doc_id": document.doc_id,
-                                                                     "title": document.title,
-                                                                     "text": chunk}
-                output.write(json.dumps(record, ensure_ascii=False) + "\n")
-                count += 1
+                starts = [0]
+                for page in pages[:-1]:
+                    starts.append(starts[-1] + len(page) + 2)
+
+                headings = []
+                for match in re.finditer(r"(?m)^[1-9][\d.]*\s+[A-Z][A-Za-z][^\n]{0,60}$", text):
+                    headings.append((match.start(), match.group().replace("\n", " ")))
+
+                for i, chunk in enumerate(splitter.split_text(text), start=1):
+                    position = text.find(chunk)
+                    page = bisect_right(starts, position)
+
+                    section = ""
+                    if document.source_type == "slides":
+                        section = pages[page - 1].strip().split("\n")[0]
+                    else:
+                        for start, title in headings:
+                            if start <= position:
+                                section = title
+
+                    record = {"chunk_id": f"{document.doc_id}-chunk{i:03d}",
+                              "doc_id": document.doc_id,
+                              "title": document.title,
+                              "page": page,
+                              "section": section,
+                              "text": chunk}
+                    output.write(json.dumps(record, ensure_ascii=False) + "\n")
+                    count += 1
 
     print(size, "tokens:", count, "parts")
