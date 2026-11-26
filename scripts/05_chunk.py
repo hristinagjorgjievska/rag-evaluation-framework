@@ -10,7 +10,6 @@ from bisect import bisect_right
 
 DATA_FOLDER = Path(__file__).resolve().parent.parent / "data"
 CHUNKS_FOLDER = DATA_FOLDER / "chunks"
-HEADING = re.compile(r"(?m)^(\d+(?:\.\d+)*\.?[\n]+(A-Z)[^\n]{2,80}$)")
 
 tokenizer = AutoTokenizer.from_pretrained("BAAI/bge-m3")
 manifest = pd.read_csv(DATA_FOLDER / "corpus_manifest.csv", dtype=str)
@@ -30,7 +29,7 @@ for size in [300, 600]:
                     starts.append(starts[-1] + len(page) + 2)
 
                 headings = []
-                for match in re.finditer(r"(?m)^[1-9][\d.]*\s+[A-Z][A-Za-z][^\n]{0,60}$", text):
+                for match in re.finditer(r"(?m)^[1-9][\d.]*\s+[A-Z][A-Za-z ][^\n]{0,60}$", text):
                     headings.append((match.start(), match.group().replace("\n", " ")))
 
                 for i, chunk in enumerate(splitter.split_text(text), start=1):
