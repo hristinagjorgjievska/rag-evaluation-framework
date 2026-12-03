@@ -84,7 +84,7 @@ def remove_noise(page):
             continue
         if line.strip() == "":
             kept_lines.append(line)
-        elif re.search(r"\w", line):
+        elif re.search(r"[\w()\[\]{}\\=<>]", line):
             kept_lines.append(line)
 
     page = "\n".join(kept_lines)
