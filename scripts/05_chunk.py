@@ -29,7 +29,7 @@ for size in [300, 600]:
                     starts.append(starts[-1] + len(page) + 2)
 
                 headings = []
-                for match in re.finditer(r"(?m)^(?:1\d|[1-9])(?:\.[\d.]*)?\s+[A-Z][A-Za-z -][^\n]{0,60}$", text):
+                for match in re.finditer(r"(?m)^(?:(?:1\d|[1-9])(?:\.[\d.]*)?[ \t]+|(?:1\d|[1-9])\.[\d.]*\n)[A-Z][A-Za-z -][^\n]{0,60}$", text):
                     headings.append((match.start(), match.group().replace("\n", " ")))
 
                 last = 0
