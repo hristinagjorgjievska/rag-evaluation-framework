@@ -5,7 +5,7 @@ import unicodedata
 from rapidfuzz import fuzz
 from pathlib import Path
 
-questions_path = Path(__file__).resolve().parent.parent / "data" / "questions" / "dev_questions.csv"
+questions_path = Path(__file__).resolve().parent.parent / "data" / "questions" / "questions.csv"
 retrieve = importlib.import_module("06_retrieve")
 
 with open(questions_path, encoding="UTF-8") as f:
