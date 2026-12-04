@@ -1,3 +1,0 @@
-pymupdf
-beautifulsoup4
-pandas
