@@ -29,11 +29,13 @@ for size in [300, 600]:
                     starts.append(starts[-1] + len(page) + 2)
 
                 headings = []
-                for match in re.finditer(r"(?m)^[1-9][\d.]*\s+[A-Z][A-Za-z ][^\n]{0,60}$", text):
+                for match in re.finditer(r"(?m)^(?:1\d|[1-9])(?:\.[\d.]*)?\s+[A-Z][A-Za-z -][^\n]{0,60}$", text):
                     headings.append((match.start(), match.group().replace("\n", " ")))
 
+                last = 0
                 for i, chunk in enumerate(splitter.split_text(text), start=1):
-                    position = text.find(chunk)
+                    position = text.find(chunk, last)
+                    last = position
                     page = bisect_right(starts, position)
 
                     section = ""
