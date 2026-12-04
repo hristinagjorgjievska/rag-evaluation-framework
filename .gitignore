@@ -8,3 +8,4 @@ data/extracted/
 data/cleaned/
 data/chunks/
 *.npy
+results/extraction_sample.txt

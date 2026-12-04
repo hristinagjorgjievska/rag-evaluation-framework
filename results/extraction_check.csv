@@ -1,0 +1,65 @@
+chunk_id,doc_id,page,section,issue,example,severity,stage,note
+D01-chunk002,D01,2,1.3.1 When the Transformation Changes the Meaning of the Attribute,none,,,,
+D01-chunk011,D01,10,1.11 Data Mining Beyond Prediction,formula,"dT (s, v) ≤T",low,extract,subscript lost; 'straight - line' spaced hyphens already in extracted
+D02-chunk001,D02,1,,other,1.1 / 1 / 1.2 / 2 / 1.3 / 3,medium,clean,"table of contents: titles removed with dot-leader lines, page numbers left"
+D02-chunk012,D02,15,1.23 Instability of Trees,none,,,,
+D03-chunk004,D03,5,1.6 Why Overfitting Happens,none,,,,
+D03-chunk005,D03,6,1.6.1 The Multiple-Comparison Effect,none,,,,
+D04-chunk003,D04,3,1.4 Measures of Classification Performance,formula,Precision = 10 / 20 = 0.5 -> 'Precision = 10  20 = 0.5',high,extract,fraction bar lost; confusion matrices one cell per line; verified PDF p.3
+D04-chunk004,D04,5,10 Actual No,section,section = '10 Actual No',medium,chunk,table row matched as heading; table one cell per line; still present after 05 fix (known limitation)
+D05-chunk004,D05,4,1.4.2 Bagging algorithm,formula,(0.9+0.2+0.1)/3 = 0.4 -> '0.9 + 0.2 + 0.1 = 0.4',high,extract,"fraction lost, statement reads as false; Var formula 'σ2 ρ + 1 −ρ B'; verified PDF p.5"
+D05-chunk018,D05,19,2.7 Practical Do’s and Don’ts for Modern Boosted Tree Systems,table,Bagging Parallel Bootstrap many trees ... decorre- lation,medium,extract,"comparison table cells split over lines, hyphens inside cells"
+D06-chunk003,D06,11,Assessing the accuracy of the coefficient estimates,formula,SE(ˆβ0)2 = σ2 ... i=1(xi − ̄x)2,high,extract,"sums/fractions lost, combining accents detached; figure labels; verified PDF p.11"
+D06-chunk019,D06,80,Important topics not discussed in detail,none,,,,
+D07-chunk002,D07,8,Types of Attributes,table,"values only distinguish. (=, ) ... contingency correlation, 2 test",medium,extract,attribute-type table flattened; symbols ≠ and χ² lost
+D07-chunk014,D07,76,Entropy for Sample Data: Example,formula,HX= −෍ ... mlog2,high,extract,Σ as Sinhala glyph; log2 5 -> 'log25'; tables flattened; verified PDF p.76
+D08-chunk001,D08,1,Data Mining ,reading_order,1 Yes Single 125K No / Home Owner / 2 No Married ...,medium,extract,"table rows intact, tree-diagram labels interleaved; tree structure lost; verified PDF p.6"
+D08-chunk002,D08,9,Apply Model to Test Data,reading_order,'Apply Model to Test Data' slide repeated 5x,medium,extract,"'Apply Model to Test Data' slide repeated (animation); redundant, not wrong; verified PDF p.9"
+D09-chunk002,D09,14,Effect of Multiple Comparison Procedure,encoding,"M’ = M , ... Keep M’ if improvement, (M,M’) >",high,extract,"Greek symbols (γ, Δ, α) dropped; pessimistic error formula garbled; verified PDF p.14"
+D09-chunk007,D09,33,Variations on Cross-validation,none,,,,
+D10-chunk001,D10,1,Data Mining ,formula,w= 1/d2,low,extract,exponent lost; figure labels
+D10-chunk003,D10,16,Kd trees,figure,"1,9), (2,3), (3,7), / (6,8),(7,2) ... repeated",medium,extract,kd-tree diagram point lists fragmented and duplicated; source typos
+D11-chunk004,D11,12,Building Classification Rules,figure,Yes: 3 No: 4 { } Income Refund= Status =,low,extract,rule-growing diagram fragments
+D11-chunk006,D11,22,Direct Method: RIPPER,figure,P No Yes Rule Set Q R No No,low,extract,tree diagram fragments; 'g L(model)' probably γ
+D12-chunk005,D12,28,Handling Class Imbalanced Problem,formula,å = ) ( ) ( Cost j i f j i C,high,extract,"Symbol-font Σ as 'å', vertical layout; cost tables interleaved; verified PDF p.29"
+D12-chunk006,D12,33,Cost Sensitive Classification,formula,C x p > C C ) ( ) (,high,extract,decision rule unreadable; verified PDF p.33
+D13-chunk008,D13,47,Pre-processing and Post-processing,plot_axis,5 6 0.2 4 2 3 4 0.15,low,extract,dendrogram axis numbers; 'u' bullet glyph
+D13-chunk014,D13,96,Using Similarity Matrix for Cluster Validation,plot_axis,40 0.6 0.6 50 y 0.5 0.5 Points 60 ...,high,extract,chunk is mostly axis numbers from several plots; verified PDF p.96
+D14-chunk008,D14,56,Estimate of the regression coefficients:  gradient descent,encoding,SSSSSSSSSS= 7.5 + 0.04 TTTT,high,extract,"math-font letters doubled (Sales, TV, β, λ, ε); verified PDF p.57"
+D14-chunk010,D14,75,Confidence intervals for the predictors estimates: Standard Errors,encoding,εεii= yyii−ොyyii,high,extract,"doubled glyphs, ŷ as Sinhala glyph; page number '79' left; verified PDF p.75"
+D15-chunk001,D15,1,Introduction to Machine Learning,other,"'Curve fitting' x5, 'Polynomial Regression (cont)' x6",medium,extract,formulas were images (missing); repeated slide titles; 'xxmm'
+D15-chunk005,D15,58,Learning the Model,none,,,,
+D16-chunk013,D16,62,Naïve Bayes for Text Classification,encoding,PP(cc|dd) = PP(cc) ෑ ttii∈dd,high,extract,"Π as glyph, doubled letters; worked example readable; verified PDF p.62"
+D16-chunk014,D16,66,Using Naïve Bayes Classifier with sklearn,none,,,,
+D17-chunk003,D17,21,ML competitions,encoding,Y= f W଴+ ෍W௜ȉ X௜,high,extract,subscripts/Σ as Tamil/Telugu/Sinhala glyphs; verified PDF p.22
+D17-chunk006,D17,57,Universal Approximation Theorem,encoding,fመ(x) ... ¢x = x -m / s,high,extract,"x̄, μ, σ lost; page number '64' left; verified PDF p.64"
+D18-chunk006,D18,30,K-means++,encoding,"୫୧୬ ೕd2( Cj, xi )",medium,extract,algorithm steps readable; min_j and fraction as glyphs; verified PDF p.30
+D18-chunk014,D18,95,REVIEW: Neural Networks as function approximation,encoding,"fመ(x), L= ∑x௜−xො௜ଶ",medium,extract,"text readable, formulas not"
+D19-chunk010,D19,1,1.1.4. Multi-task Lasso,none,,,,
+D19-chunk018,D19,1,1.1.11.1. Binary Case,table,penalty / \(r(w)\) / none (C=np.inf) / \(0\),low,extract,"HTML table one cell per line, readable"
+D20-chunk007,D20,1,1.6.4.1. Brute Force,section,"section = '1.6.4.1. Brute Force', content is 1.6.4.2 K-D Tree",medium,chunk,"heading regex rejects 'K-D Tree' (hyphen as 2nd char); FIXED in 05 (heading regex), now '1.6.4.2. K-D Tree'"
+D20-chunk011,D20,1,1.6.4.3. Ball Tree,section,"section = '1.6.4.3. Ball Tree', content 'Choice of Nearest Neighbors Algorithm'",low,chunk,"unnumbered subsection, acceptable"
+D21-chunk001,D21,1,1.9. Naive Bayes,none,,,,
+D21-chunk007,D21,1,1.9.6. Out-of-core naive Bayes model fitting,none,,,,
+D22-chunk002,D22,1,1.10. Decision Trees,none,,,,
+D22-chunk007,D22,1,1.10.5. Tips on practical use,none,,,,
+D23-chunk017,D23,1,1.11.1.2.5. Shrinkage via learning rate,none,,,,
+D23-chunk023,D23,1,1.11.2.4. Parallelization,none,,,,
+D24-chunk003,D24,1,2.3.1. Overview of clustering methods,section,"section = '2.3.1. Overview', content is 2.3.2 K-means",medium,chunk,"heading regex rejects 'K-means' (hyphen as 2nd char); FIXED in 05 (heading regex), now '2.3.2. K-means'"
+D24-chunk030,D24,1,2.3.11.2. Mutual Information based scores,none,,,,
+D25-chunk004,D25,1,3.1.1. Computing cross-validated metrics,none,,,,
+D25-chunk018,D25,1,3.1.2.6.1. Time Series Split,none,,,,
+D26-chunk011,D26,1,3.4.4. Classification metrics,none,,,,
+D26-chunk049,D26,1,3.4.5.2. Label ranking average precision,none,,,,
+D27-chunk010,D27,1,8.3.2.2. Mapping to a Gaussian distribution,none,,,,
+D27-chunk018,D27,1,8.3.4.1. Infrequent categories,none,,,,
+D28-chunk040,D28,30,4.13 Interpreting models,margin_note,from the training / overfitting / generalize / data to the unseen,medium,extract,margin terms inside sentences; Eq. 4.49 Σ as 'X'
+D28-chunk041,D28,31,4.14 ADVANCED: REGULARIZATION,formula,R(θ) = ||θ||2  2 = n X j=1 θ 2 j,high,extract,"Σ as 'X', exponents split; margin notes 'L2 regularization', 'lasso'; verified PDF p.31"
+D29-chunk012,D29,5,7. THEORETICAL GUARANTEES ARE NOT,section,section = '7. THEORETICAL GUARANTEES ARE NOT',low,chunk,two-line heading truncated; 'tradeoffwe' ligature
+D29-chunk019,D29,8,12. REPRESENTABLE DOES NOT IMPLY,formula,requires 2n basis functions (= 2^n),high,extract,"exponent lost, meaning changed; heading truncated; verified PDF p.8"
+D30-chunk005,D30,4,3. Previous Work: Imbalanced datasets,plot_axis,Percent True Positive ... 0 100 100,low,extract,ROC figure labels at chunk start
+D30-chunk013,D30,11,4.3 Under-sampling and SMOTE Combination,reading_order,C4.5 Ripper Naive Bayes SMOTE and Undersampling ...,low,extract,Figure 6 flowchart text between list items 1 and 2
+D31-chunk002,D31,2,1.1 Introduction,none,,,,
+D31-chunk022,D31,23,11 Remarks and Conclusions,formula,"1 N I(h(Θn n=1 N ,x)= j)",high,extract,sums lost; section says '11 Remarks and Conclusions' for Appendix I; verified PDF p.23
+D32-chunk008,D32,4,90 Number of Iterations,section,section = '90 Number of Iterations',medium,chunk,"plot axis label matched as heading; plot numbers at chunk start; FIXED in 05 (heading regex), now '3.2 Approximate Algorithm'"
+D32-chunk010,D32,4,3.4 Sparsity-aware Split Finding,formula,"G ←P i∈I, gi ... G2 L HL+λ",high,extract,"Σ as 'P', fractions split; footnote '5Link to ...' inline; verified PDF p.5"
