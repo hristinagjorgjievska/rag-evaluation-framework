@@ -10,8 +10,9 @@ from bisect import bisect_right
 
 DATA_FOLDER = Path(__file__).resolve().parent.parent / "data"
 CHUNKS_FOLDER = DATA_FOLDER / "chunks"
+MODEL_REVISION = "5617a9f61b028005a4858fdac845db406aefb181"
 
-tokenizer = AutoTokenizer.from_pretrained("BAAI/bge-m3")
+tokenizer = AutoTokenizer.from_pretrained("BAAI/bge-m3", revision=MODEL_REVISION)
 manifest = pd.read_csv(DATA_FOLDER / "corpus_manifest.csv", dtype=str)
 
 for size in [300, 600]:
@@ -36,11 +37,12 @@ for size in [300, 600]:
                 for i, chunk in enumerate(splitter.split_text(text), start=1):
                     position = text.find(chunk, last)
                     last = position
-                    page = bisect_right(starts, position)
+                    page_start = bisect_right(starts, position)
+                    page_end = bisect_right(starts, position + len(chunk) - 1)
 
                     section = ""
                     if document.source_type == "slides":
-                        section = pages[page - 1].strip().split("\n")[0]
+                        section = pages[page_start - 1].strip().split("\n")[0]
                     else:
                         for start, title in headings:
                             if start <= position:
@@ -49,7 +51,8 @@ for size in [300, 600]:
                     record = {"chunk_id": f"{document.doc_id}-chunk{i:03d}",
                               "doc_id": document.doc_id,
                               "title": document.title,
-                              "page": page,
+                              "page_start": page_start,
+                              "page_end": page_end,
                               "section": section,
                               "text": chunk}
                     output.write(json.dumps(record, ensure_ascii=False) + "\n")
